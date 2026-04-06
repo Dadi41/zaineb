@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>هدية عيد ميلادكِ - إنفجار الحب 💥</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #2e1a3a, #1a0b2e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Cairo', 'Tahoma', sans-serif;
+            position: relative;
+            overflow-x: hidden;
+            padding: 20px;
+            transition: background 1s ease;
+        }
+
+        /* زهور خلفية ثابتة */
+        .bg-flowers {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bg-flowers span {
+            position: absolute;
+            font-size: 22px;
+            opacity: 0.25;
+            animation: floatSlow 18s infinite linear;
+        }
+        @keyframes floatSlow {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0.2; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0.5; }
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            max-width: 650px;
+            transition: all 0.5s ease;
+        }
+
+        /* زر الانفجار الرومانسي */
+        .explode-btn {
+            background: linear-gradient(135deg, #ff4d6d, #ff1e4d);
+            border: none;
+            padding: 22px 40px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 100px;
+            cursor: pointer;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.3), 0 0 30px rgba(255,30,77,0.6);
+            transition: 0.2s;
+            width: 100%;
+            font-family: inherit;
+            letter-spacing: 2px;
+            animation: pulseBtn 1.2s infinite;
+        }
+        @keyframes pulseBtn {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 #ff4d6d; }
+            100% { transform: scale(1.03); box-shadow: 0 0 0 15px rgba(255,77,109,0); }
+        }
+        .explode-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* محتوى الهدية المخفي */
+        .gift-content {
+            display: none;
+            background: rgba(255, 245, 240, 0.95);
+            backdrop-filter: blur(12px);
+            border-radius: 70px;
+            padding: 25px 20px 35px;
+            text-align: center;
+            box-shadow: 0 30px 45px rgba(0,0,0,0.3), 0 0 0 8px #fff0f0, 0 0 0 12px #ffb7c5;
+            animation: fadePop 0.7s cubic-bezier(0.34, 1.2, 0.64, 1);
+        }
+        @keyframes fadePop {
+            0% { opacity: 0; transform: scale(0.7) rotate(-5deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0); }
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #b13e5c;
+            margin-bottom: 8px;
+        }
+        .sub {
+            color: #e67595;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .candle-area {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .candle {
+            font-size: 120px;
+            filter: drop-shadow(0 10px 8px rgba(0,0,0,0.2));
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .message-box {
+            background: #fff0f3;
+            border-radius: 50px;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 1.3rem;
+            color: #a52a5a;
+            font-weight: bold;
+            line-height: 1.6;
+            border-right: 6px solid #ff8da1;
+            min-height: 130px;
+        }
+        .gift-hidden {
+            background: #ffecf0;
+            border-radius: 60px;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 1.2rem;
+            color: #bd4f6c;
+            display: none;
+        }
+        button {
+            background: #ff859f;
+            border: none;
+            padding: 10px 22px;
+            font-size: 1rem;
+            color: white;
+            border-radius: 50px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+        .heart-rain {
+            position: fixed;
+            top: -20px;
+            font-size: 28px;
+            pointer-events: none;
+            z-index: 999;
+            animation: fallHeart 4s linear forwards;
+        }
+        @keyframes fallHeart {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1;}
+            100% { transform: translateY(100vh) rotate(20deg); opacity: 0;}
+        }
+        footer {
+            font-size: 0.7rem;
+            color: #d17a95;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-flowers" id="bgFlowers"></div>
+
+<div class="container">
+    <!-- زر الانفجار -->
+    <button class="explode-btn" id="explodeBtn">💥 إضغطي ليفتتح قلبي 💥</button>
+
+    <!-- المحتوى السري الذي سيظهر بعد الانفجار -->
+    <div class="gift-content" id="giftContent">
+        <h1>🎂 يا حبيبة روحي 🎂</h1>
+        <div class="sub">✨ في عيد ميلادكِ، الكون يحتفل بكِ ✨</div>
+
+        <div class="candle-area" id="candleArea">
+            <div class="candle" id="candleEmoji">🕯️🎂</div>
+        </div>
+
+        <div class="message-box" id="mainMessage">
+            🌸 أنتِ أطيب هدية في حياتي 🌸<br>
+            كل سنة وأنتِ نور عيني
+        </div>
+
+        <div id="giftReveal" class="gift-hidden"></div>
+        <button id="resetBtn">🎁 أعد إضاءة الفرحة 🎁</button>
+        <footer>اضغطي على الشمعة أو انفخي عليها بهدوء 💨</footer>
+    </div>
+</div>
+
+<script>
+    // الكلمات الحنونة جداً
+    const tenderMessages = [
+        "💖 يا من تسكنين في عمق روحي، عيد ميلادك هو عيد ميلاد سعادتي 💖",
+        "🌹 أنتِ الحلم الذي لم أجرؤ على تخيله، والآن أنتِ حقيقتي الأجمل 🌹",
+        "✨ مع كل شمعة، أتمنى أن تبقى ابتسامتكِ نور حياتي إلى الأبد ✨",
+        "🍃 صوتكِ يهدئ عواصفي، وضحكتكِ تجعل دنيايَ جنة 🍃",
+        "💞 أحبكِ ليس لأنكِ جميلة، بل لأنكِ تجعلين كل شيء جميلاً 💞",
+        "🎵 أنتِ لحن قلبي الدافئ، كل عام وأنتِ الموسيقى التي تبهج روحي 🎵",
+        "🕯️ أنتِ شمعتي التي لا تنطفئ، حتى لو انطفأت الشموع، يبقى حبكِ مشتعلاً 🕯️",
+        "🌸 أحبكِ بكل ما فيني.. بكبريائي وضعفي.. بأمسي وغدي 🌸",
+        "⭐ كل نجوم السماء تغبطني لأني أمتلككِ.. كل عام وأنتِ أغلى من الكون ⭐"
+    ];
+
+    let isExtinguished = false;
+    let giftOpened = false; // منع إعادة الانفجار
+
+    const explodeBtn = document.getElementById('explodeBtn');
+    const giftContent = document.getElementById('giftContent');
+    const candle = document.getElementById('candleEmoji');
+    const mainMsgDiv = document.getElementById('mainMessage');
+    const giftDiv = document.getElementById('giftReveal');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // إنشاء انفجار من القلوب والزهور
+    function explosionEffect() {
+        for (let i = 0; i < 120; i++) {
+            setTimeout(() => {
+                const heartSpan = document.createElement('div');
+                heartSpan.classList.add('heart-rain');
+                const icons = ['❤️', '💖', '💗', '💥', '🌸', '🌹', '🎈', '💘', '✨', '🎉'];
+                heartSpan.innerText = icons[Math.floor(Math.random() * icons.length)];
+                heartSpan.style.left = Math.random() * 100 + '%';
+                heartSpan.style.fontSize = (Math.random() * 35 + 15) + 'px';
+                heartSpan.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(heartSpan);
+                setTimeout(() => heartSpan.remove(), 4000);
+            }, i * 15);
+        }
+        // تغيير لون الخلفية بعد الانفجار
+        document.body.style.background = "radial-gradient(circle at center, #ff9a9e, #fad0c4)";
+    }
+
+    // إظهار الهدية بعد الانفجار
+    function openGiftWithExplosion() {
+        if (giftOpened) return;
+        giftOpened = true;
+        
+        // إخفاء الزر بانفعال
+        explodeBtn.style.display = 'none';
+        
+        // إظهار المحتوى السري
+        giftContent.style.display = 'block';
+        
+        // تأثير الانفجار البصري
+        explosionEffect();
+        
+        // رسالة ترحيب بعد الانفجار مباشرة
+        mainMsgDiv.innerHTML = "💥 انفجر قلبي حباً لكِ.. ها قد فتحتِ كنز الحب 💥";
+        
+        // بعد ثانية نضبط الرسالة الأولى العادية
+        setTimeout(() => {
+            if (!isExtinguished) {
+                mainMsgDiv.innerHTML = "🌸 أنتِ أطيب هدية في حياتي 🌸<br>كل سنة وأنتِ نور عيني";
+            }
+        }, 1800);
+    }
+
+    // وظيفة إنشاء أمطار القلوب
+    function rainHearts() {
+        for (let i = 0; i < 45; i++) {
+            setTimeout(() => {
+                const heartSpan = document.createElement('div');
+                heartSpan.classList.add('heart-rain');
+                const icons = ['❤️', '💖', '💗', '💓', '💕', '🌸', '🌹', '🎈'];
+                heartSpan.innerText = icons[Math.floor(Math.random() * icons.length)];
+                heartSpan.style.left = Math.random() * 100 + '%';
+                heartSpan.style.fontSize = (Math.random() * 25 + 18) + 'px';
+                heartSpan.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(heartSpan);
+                setTimeout(() => heartSpan.remove(), 4000);
+            }, i * 70);
+        }
+    }
+
+    // عرض الرسائل الحنونة بالتتابع
+    function showTenderMessagesSequence() {
+        let idx = 0;
+        function showNext() {
+            if (idx < tenderMessages.length) {
+                mainMsgDiv.innerHTML = tenderMessages[idx];
+                idx++;
+                setTimeout(showNext, 2100);
+            } else {
+                mainMsgDiv.innerHTML = "💫 أنتِ كل عمري.. كل عام وأنتِ حبي الوحيد 💫";
+                giftDiv.style.display = "block";
+                giftDiv.innerHTML = "🎁🎀 هديتي لكِ: وعد من قلبي بأن أُسعدكِ كل يوم.. وأن أكون لكِ سندًا وحبيبًا وأخًا وصديقًا 🎀🎁";
+                rainHearts();
+            }
+        }
+        showNext();
+    }
+
+    // إطفاء الشمعة
+    function extinguishCandle() {
+        if (isExtinguished) return;
+        isExtinguished = true;
+        candle.innerHTML = "🧁✨🎂";
+        mainMsgDiv.innerHTML = "💨 همسة.. أنفختِ الشمعة، لكن حبكِ أضاء قلبي للأبد 💨";
+        rainHearts();
+        setTimeout(() => {
+            if (isExtinguished) showTenderMessagesSequence();
+        }, 1300);
+    }
+
+    // النفخ بالميكروفون
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ audio: true })
+            .then(stream => {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const mediaStreamSource = audioContext.createMediaStreamSource(stream);
+                const analyser = audioContext.createAnalyser();
+                mediaStreamSource.connect(analyser);
+                analyser.fftSize = 256;
+                const bufferLength = analyser.frequencyBinCount;
+                const dataArray = new Uint8Array(bufferLength);
+
+                function checkBlow() {
+                    if (!giftOpened || isExtinguished) {
+                        requestAnimationFrame(checkBlow);
+                        return;
+                    }
+                    analyser.getByteFrequencyData(dataArray);
+                    let sum = 0;
+                    for (let i = 0; i < bufferLength; i++) sum += dataArray[i];
+                    let avg = sum / bufferLength;
+                    if (avg > 95) {
+                        extinguishCandle();
+                    }
+                    requestAnimationFrame(checkBlow);
+                }
+                checkBlow();
+            })
+            .catch(() => console.log("الميكروفون غير مفعل، يمكن الضغط على الشمعة"));
+    }
+
+    // أحداث النقر
+    explodeBtn.addEventListener('click', openGiftWithExplosion);
+    if (candle) candle.addEventListener('click', () => { if (giftOpened) extinguishCandle(); });
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            isExtinguished = false;
+            candle.innerHTML = "🕯️🎂";
+            mainMsgDiv.innerHTML = "🌸 أنتِ أطيب هدية في حياتي 🌸<br>كل سنة وأنتِ نور عيني";
+            giftDiv.style.display = "none";
+            giftDiv.innerHTML = "";
+            rainHearts();
+        });
+    }
+
+    // زهور الخلفية
+    function createBgFlowers() {
+        const bg = document.getElementById('bgFlowers');
+        for (let i = 0; i < 50; i++) {
+            let span = document.createElement('span');
+            const arr = ['🌸', '🌼', '🌺', '🌹', '💐'];
+            span.innerText = arr[Math.floor(Math.random() * arr.length)];
+            span.style.left = Math.random() * 100 + '%';
+            span.style.bottom = Math.random() * 100 + '%';
+            span.style.animationDelay = Math.random() * 15 + 's';
+            span.style.animationDuration = Math.random() * 20 + 10 + 's';
+            span.style.fontSize = Math.random() * 30 + 12 + 'px';
+            bg.appendChild(span);
+        }
+    }
+    createBgFlowers();
+</script>
+</body>
+</html>
